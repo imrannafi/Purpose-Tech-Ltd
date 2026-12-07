@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F5F9">
+<!--app-head-->
+<link rel="preload" href="/fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>
+  // Runs before first paint: decides whether the preloader plays and
+  // whether reduced-motion layout is used, so nothing flashes.
+  (function () {
+    var d = document.documentElement;
+    d.classList.remove('no-js');
+    d.classList.add('js');
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) d.classList.add('rm');
+    var seen = false;
+    try { seen = sessionStorage.getItem('pt-preloaded') === '1'; } catch (e) {}
+    d.classList.add(seen || rm ? 'no-preloader' : 'is-loading');
+  })();
+</script>
+</head>
+<body>
+<!--app-body-->
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
